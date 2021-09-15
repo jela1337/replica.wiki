@@ -27,23 +27,23 @@ A successful build will generate the following files in the `output/` directory:
 # Flashing
 The `atf-flash-arm64-mvebu-methode-udpu.bin` and `gentoo-arm64-mvebu-methode-udpu.img.xz` files are used for flashing. UART access is required. The device needs to be opened in order to get UART access.
 
-## Flashing U-Boot
-Prepare a FAT32 formatted USB drive with the `atf-flash-arm64-mvebu-methode-udpu.bin` binary.
+### Flashing U-Boot
+1. Prepare a FAT32 formatted USB drive with the `atf-flash-arm64-mvebu-methode-udpu.bin` binary placed in the root directory of the drive _(eg. /dev/sdX1/atf-flash-arm64-mvebu-methode-udpu.bin)_
 
-Enter the U-Boot command console by powering on the device, and once `Hit any key to stop autoboot` is visible hitting the `Enter` key.
+2. Enter the U-Boot command console by powering on the device, and once `Hit any key to stop autoboot` is visible press the `Enter` key
 
-Connect the USB drive to the device and run `usb start`.
+3. Connect the USB drive to the device and run `usb start`
 
-Make sure the USB drive is detected by running `usb tree`.
+4. Make sure the USB drive is detected by running `usb tree`
 
-Run `bubt atf-flash-arm64-mvebu-methode-udpu.bin spi usb`
+5. Run: `bubt atf-flash-arm64-mvebu-methode-udpu.bin spi usb`
 
-Once the command has finished remove the USB drive and reboot the device.
+6. Once the command has finished remove the USB drive and reboot the device.
 
 > **_Optionally:_** reset the U-Boot environment to the default values with `env default -a` then `env save`.
 
 
-## Flashing the Replica image
+### Flashing the Replica image
 Prepare a bootable USB drive using the `gentoo-arm64-mvebu-methode-udpu.img.xz` file:
 1. Decompress the file with `unxz gentoo-arm64-mvebu-methode-udpu.img.xz`
 2. Create the bootable USB drive with `dd if=gentoo-arm64-mvebu-methode-udpu.img of=/dev/sdX bs=4M status=progress && sync`
