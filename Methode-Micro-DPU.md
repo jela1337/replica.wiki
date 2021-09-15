@@ -2,6 +2,7 @@
 
 The **Methode Micro-DPU** (or µDPU) is a versatile, compact, single-channel distribution point unit
 (DPU) featuring a dual core ARM cortex A53 embedded processor, 2x SFP 20-pin connectors, 1x USB Type-C management port, 2x RJ45 connectors and is powered using a local 12V to 18V power supply.
+<img src="slika" width="700"/>
 
 # Building
 
@@ -17,19 +18,38 @@ asciinema1
 # Firmware
 A successful build will generate the following files in the `output/` directory:
 
-* `atf-boot-arm64-mvebu-methode-udpu.bin` 
-* `atf-flash-arm64-mvebu-methode-udpu.bin`
+* `atf-boot-arm64-mvebu-methode-udpu.bin` — 
+* `atf-flash-arm64-mvebu-methode-udpu.bin` — Trusted Firmware-A binary with U-Boot 
 * `gentoo-arm64-mvebu-methode-udpu.img.xz` — XZ compressed raw firmware disk image
 * `sysdesc-arm64-mvebu-methode-udpu.txt` — a description of the system installation, including installed packages, package sizes, list of root filesystem contents, etc.
-* `uboot-arm64-mvebu-methode-udpu.bin`
+* `uboot-arm64-mvebu-methode-udpu.bin` — U-Boot binary 
 
 # Flashing
+## UART access
+ The device 
+## Flashing U-Boot
+Prepare a FAT32 formatted USB drive with the `atf-flash-arm64-mvebu-methode-udpu.bin` binary.
 
-# Additional resources
+Enter the U-Boot command console by powering on the device, and once `Hit any key to stop autoboot` is visible hitting the `Enter` key.
+
+Connect the USB drive to the device and run `usb start`.
+
+Make sure the USB drive is detected by running `usb tree`.
+
+Run `bubt atf-flash-arm64-mvebu-methode-udpu.bin spi usb`
+
+Once the command has finished remove the USB drive and reboot the device.
+
+Optionally: reset the U-Boot environment to the default values with `env default -a` then `env save`.
+
+## Flashing the Replica image
+TODO with only USB
 
 The recording below shows the procedure for flashing the Replica.one firmware:
+asciinema2
 
 And lastly the recording below shows the entire boot process:
+asciinema3
 
-
-
+# Additional resources
+*[Micro-DPU Datasheet](http://www.methodedatamate.com/wp-content/uploads/2019/10/micro-DPU-series-Datasheet-Rev1p7-9JUL19-1.pdf)
