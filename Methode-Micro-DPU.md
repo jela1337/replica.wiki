@@ -69,4 +69,4 @@ asciinema3
 Download the precompiled firmware images for this device from [here]().
 
 # Additional resources
-*[Micro-DPU Datasheet](http://www.methodedatamate.com/wp-content/uploads/2019/10/micro-DPU-series-Datasheet-Rev1p7-9JUL19-1.pdf)
+* [Micro-DPU Datasheet](http://www.methodedatamate.com/wp-content/uploads/2019/10/micro-DPU-series-Datasheet-Rev1p7-9JUL19-1.pdf)
