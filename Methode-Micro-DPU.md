@@ -54,7 +54,7 @@ asciinema2
 And lastly the recording below shows the entire boot process:
 asciinema3
 
-#Download
+# Download
 Download the precompiled firmware images for this device from [here]().
 
 # Additional resources
