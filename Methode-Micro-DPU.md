@@ -28,7 +28,7 @@ A successful build will generate the following files in the `output/` directory:
 The `atf-flash-arm64-mvebu-methode-udpu.bin` and `gentoo-arm64-mvebu-methode-udpu.img.xz` files are used for flashing.
 
 ## UART access
-The device needs to be opened in order to get UART acsess.
+The device needs to be opened in order to get UART access.
 
 ## Flashing U-Boot
 Prepare a FAT32 formatted USB drive with the `atf-flash-arm64-mvebu-methode-udpu.bin` binary.
