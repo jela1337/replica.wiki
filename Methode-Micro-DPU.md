@@ -43,7 +43,8 @@ Run `bubt atf-flash-arm64-mvebu-methode-udpu.bin spi usb`
 
 Once the command has finished remove the USB drive and reboot the device.
 
-Optionally: reset the U-Boot environment to the default values with `env default -a` then `env save`.
+> **_Optionally:_** reset the U-Boot environment to the default values with `env default -a` then `env save`.
+
 
 ## Flashing the Replica image
 TODO with only USB
