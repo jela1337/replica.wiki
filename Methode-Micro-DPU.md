@@ -25,10 +25,7 @@ A successful build will generate the following files in the `output/` directory:
 * `uboot-arm64-mvebu-methode-udpu.bin` — U-Boot binary 
 
 # Flashing
-The `atf-flash-arm64-mvebu-methode-udpu.bin` and `gentoo-arm64-mvebu-methode-udpu.img.xz` files are used for flashing.
-
-## UART access
-The device needs to be opened in order to get UART access.
+The `atf-flash-arm64-mvebu-methode-udpu.bin` and `gentoo-arm64-mvebu-methode-udpu.img.xz` files are used for flashing. UART access is required. The device needs to be opened in order to get UART access.
 
 ## Flashing U-Boot
 Prepare a FAT32 formatted USB drive with the `atf-flash-arm64-mvebu-methode-udpu.bin` binary.
@@ -47,7 +44,20 @@ Once the command has finished remove the USB drive and reboot the device.
 
 
 ## Flashing the Replica image
-TODO with only USB
+Prepare a bootable USB drive using the `gentoo-arm64-mvebu-methode-udpu.img.xz` file:
+1. Decompress the file with `unxz gentoo-arm64-mvebu-methode-udpu.img.xz`
+2. Create the bootable USB drive with `dd if=gentoo-arm64-mvebu-methode-udpu.img of=/dev/sdX bs=4M status=progress && sync`
+
+Boot from the USB drive:
+1. Plug the USB drive into the device
+2. Enter the U-Boot command console
+3. Run: `run usb_boot`
+
+Flash the Gentoo image:
+1. Move the `gentoo-arm64-mvebu-methode-udpu.img` image file to the device using `scp` or `USB`
+2. List all block devices and locate the eMMC storage with `lsblk` (usually `mmcblk0`)
+3. Run: `dd if=gentoo-arm64-mvebu-methode-udpu.imgof=/dev/mmcblk0 bs=4M status=progress && reboot`
+4. Remove the USB drive
 
 The recording below shows the procedure for flashing the Replica.one firmware:
 asciinema2
