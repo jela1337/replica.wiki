@@ -25,8 +25,11 @@ A successful build will generate the following files in the `output/` directory:
 * `uboot-arm64-mvebu-methode-udpu.bin` — U-Boot binary 
 
 # Flashing
+The `atf-flash-arm64-mvebu-methode-udpu.bin` and `gentoo-arm64-mvebu-methode-udpu.img.xz` files are used for flashing.
+
 ## UART access
- The device 
+The device needs to be opened in order to get UART acsess.
+
 ## Flashing U-Boot
 Prepare a FAT32 formatted USB drive with the `atf-flash-arm64-mvebu-methode-udpu.bin` binary.
 
@@ -50,6 +53,9 @@ asciinema2
 
 And lastly the recording below shows the entire boot process:
 asciinema3
+
+#Download
+Download the precompiled firmware images for this device from [here]().
 
 # Additional resources
 *[Micro-DPU Datasheet](http://www.methodedatamate.com/wp-content/uploads/2019/10/micro-DPU-series-Datasheet-Rev1p7-9JUL19-1.pdf)
