@@ -12,7 +12,8 @@ Next, invoke the build process using `make`:
 make CTARGET=aarch64-unknown-linux-gnu package_methode-udpu
 ```
 Sample (cached) build can be seen here:
-asciinema1
+
+[![asciicast](https://asciinema.org/a/5FVAxIfnibgoniXTdGEXWEXBn.svg)](https://asciinema.org/a/5FVAxIfnibgoniXTdGEXWEXBn)
 
 # Firmware
 A successful build will generate the following files in the `output/` directory:
@@ -39,6 +40,9 @@ Since UART access is required to flash the Micro-DPU device, you will first need
 
 > **_Optionally:_** reset the U-Boot environment to the default values by executing `env default -a` followed by `env save`.
 
+The recording below shows the procedure for flashing the U-Boot boot loader:
+
+[![asciicast](https://asciinema.org/a/mdmJ1VtRySn7NV41jZXHlblmu.svg)](https://asciinema.org/a/mdmJ1VtRySn7NV41jZXHlblmu)
 
 ### Flashing the Replica.one image
 Prepare a bootable USB drive using the `gentoo-arm64-mvebu-methode-udpu.img.xz` file:
@@ -57,10 +61,12 @@ Flash the Gentoo image:
 4. Remove the USB drive
 
 The recording below shows the procedure for flashing the Replica.one firmware:
-asciinema2
+
+[![asciicast](https://asciinema.org/a/Gem0c87o0D6Ov5fw36TzMlDeF.svg)](https://asciinema.org/a/Gem0c87o0D6Ov5fw36TzMlDeF)
 
 Lastly, the recording below shows the entire boot process:
-asciinema3
+
+[![asciicast](https://asciinema.org/a/n3URa0X5A7yTSYtAyLFjkyiTV.svg)](https://asciinema.org/a/n3URa0X5A7yTSYtAyLFjkyiTV)
 
 # Download
 Download the precompiled firmware images for this device from [here]().
