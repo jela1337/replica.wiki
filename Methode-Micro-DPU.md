@@ -18,11 +18,9 @@ asciinema1
 # Firmware
 A successful build will generate the following files in the `output/` directory:
 
-* `atf-boot-arm64-mvebu-methode-udpu.bin` — 
 * `atf-flash-arm64-mvebu-methode-udpu.bin` — Trusted Firmware-A binary with U-Boot 
 * `gentoo-arm64-mvebu-methode-udpu.img.xz` — XZ compressed raw firmware disk image
 * `sysdesc-arm64-mvebu-methode-udpu.txt` — a description of the system installation, including installed packages, package sizes, list of root filesystem contents, etc.
-* `uboot-arm64-mvebu-methode-udpu.bin` — U-Boot binary 
 
 # Flashing
 The `atf-flash-arm64-mvebu-methode-udpu.bin` and `gentoo-arm64-mvebu-methode-udpu.img.xz` files are used for flashing. UART access is required. The device needs to be opened in order to get UART access.
