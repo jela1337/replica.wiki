@@ -1,8 +1,7 @@
 # Introduction
 
 The **Methode Micro-DPU** (or µDPU) is a versatile, compact, single-channel distribution point unit
-(DPU) featuring a dual core ARM cortex A53 embedded processor, 2x SFP 20-pin connectors, 1x USB Type-C management port, 2x RJ45 connectors and is powered using a local 12V to 18V power supply.
-<img src="slika" width="700"/>
+(DPU) featuring a dual-core ARM Cortex-A53 embedded processor, 2x SFP 20-pin connectors, 1x USB Type-C management port and 2x RJ45 connectors. The device is powered using a local 12V to 18V power supply.
 
 # Building
 
@@ -23,12 +22,12 @@ A successful build will generate the following files in the `output/` directory:
 * `sysdesc-arm64-mvebu-methode-udpu.txt` — a description of the system installation, including installed packages, package sizes, list of root filesystem contents, etc.
 
 # Flashing
-The `atf-flash-arm64-mvebu-methode-udpu.bin` and `gentoo-arm64-mvebu-methode-udpu.img.xz` files are used for flashing. UART access is required. The device needs to be opened in order to get UART access.
+Since UART access is required to flash the Micro-DPU device, you will first need to open the device. Use the `atf-flash-arm64-mvebu-methode-udpu.bin` and `gentoo-arm64-mvebu-methode-udpu.img.xz` files to flash U-Boot and Replica.one, respectively.
 
 ### Flashing U-Boot
-1. Prepare a FAT32 formatted USB drive with the `atf-flash-arm64-mvebu-methode-udpu.bin` binary placed in the root directory of the drive _(eg. /dev/sdX1/atf-flash-arm64-mvebu-methode-udpu.bin)_
+1. Prepare a FAT32-formatted USB drive with the `atf-flash-arm64-mvebu-methode-udpu.bin` binary placed in the root directory of the drive (e.g. _/dev/sdX1/atf-flash-arm64-mvebu-methode-udpu.bin_)
 
-2. Enter the U-Boot command console by powering on the device, and once `Hit any key to stop autoboot` is visible press the `Enter` key
+2. Enter the U-Boot command console by powering on the device, and press the `Enter` key once `Hit any key to stop autoboot` is visible 
 
 3. Connect the USB drive to the device and run `usb start`
 
@@ -36,12 +35,12 @@ The `atf-flash-arm64-mvebu-methode-udpu.bin` and `gentoo-arm64-mvebu-methode-udp
 
 5. Run: `bubt atf-flash-arm64-mvebu-methode-udpu.bin spi usb`
 
-6. Once the command has finished remove the USB drive and reboot the device.
+6. When the flashing procedure finishes, remove the USB drive and reboot the device.
 
-> **_Optionally:_** reset the U-Boot environment to the default values with `env default -a` then `env save`.
+> **_Optionally:_** reset the U-Boot environment to the default values by executing `env default -a` followed by `env save`.
 
 
-### Flashing the Replica image
+### Flashing the Replica.one image
 Prepare a bootable USB drive using the `gentoo-arm64-mvebu-methode-udpu.img.xz` file:
 1. Decompress the file with `unxz gentoo-arm64-mvebu-methode-udpu.img.xz`
 2. Create the bootable USB drive with `dd if=gentoo-arm64-mvebu-methode-udpu.img of=/dev/sdX bs=4M status=progress && sync`
@@ -60,7 +59,7 @@ Flash the Gentoo image:
 The recording below shows the procedure for flashing the Replica.one firmware:
 asciinema2
 
-And lastly the recording below shows the entire boot process:
+Lastly, the recording below shows the entire boot process:
 asciinema3
 
 # Download
