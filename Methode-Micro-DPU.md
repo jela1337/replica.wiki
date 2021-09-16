@@ -69,7 +69,7 @@ Lastly, the recording below shows the entire boot process:
 [![asciicast](https://asciinema.org/a/n3URa0X5A7yTSYtAyLFjkyiTV.svg)](https://asciinema.org/a/n3URa0X5A7yTSYtAyLFjkyiTV)
 
 # Download
-Download the precompiled firmware images for this device from [here]().
+Download the precompiled firmware images for this device from [here](https://drone.sartura.hr/artifacts/master/methode-udpu/).
 
 # Additional resources
 * [Micro-DPU Datasheet](http://www.methodedatamate.com/wp-content/uploads/2019/10/micro-DPU-series-Datasheet-Rev1p7-9JUL19-1.pdf)
