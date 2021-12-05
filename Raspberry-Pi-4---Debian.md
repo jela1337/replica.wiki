@@ -1,6 +1,6 @@
 # Introduction
 
-The following additional`make` configuration flags are supported:
+The following additional `make` configuration flags are supported:
 
 | **Variable**       | **Required** | **Value type** | **Default value** | **Description** |
 | ---                | ---          | ---            | ---               | ---             |
