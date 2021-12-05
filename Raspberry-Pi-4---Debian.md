@@ -1,0 +1,57 @@
+# Introduction
+
+The following additional`make` configuration flags are supported:
+
+| **Variable**       | **Required** | **Value type** | **Default value** | **Description** |
+| ---                | ---          | ---            | ---               | ---             |
+| `TARGET_DISTRO`| no       | String        | `Gentoo`               | Define the target distribution for the firmware. |
+| `DEBOOTSTRAP_URL`| no       | String        | `http://deb.debian.org/debian/`               | Define the `<url>` of  the debian source repository. |
+| `DEBOOTSTRAP_RELEASE`| no       | String        | `Stable`               | Define the repository used from the debian source. |
+| `DEBOOTSTRAP_INCLUDE`| no       | Boolean        | `0`               | Determines whether to use custom packages. Set to `1` to create a custom firmware image. |
+
+> **_Disclaimer:_** This implementation is still experimental, and does not guarantee a working system.
+
+## Building
+
+To build the default debian firmware for the Raspberry Pi 4 using Replica.one, first clone the main repository as described in `docs/QUICKSTART.md`.
+
+Prepare your build environment:
+
+```
+docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+```
+
+Next, invoke the build process using `make`:
+
+```
+make TARGET_DISTRO=debian CTARGET=aarch64-unknown-linux-gnu package_rpi4
+```
+
+Sample (cached) build can be seen here:
+
+## Creating custom firmware image
+
+Replica.one can generate a custom debian firmware image according to the users needs based on `multistrap`. 
+
+The user chooses which packages will be installed by modifying the `repos/debian/rpi4/conf/multistrap.conf` file. 
+
+An example of all configuration features can be found in the `repos/debian/rpi4/conf/full.conf` file.
+
+>  *WARNING: by default multistrap does not include systemd. Be sure to include it in the configuration*
+
+
+To generate a custom firmware image invoke the build process using with:
+
+```
+make TARGET_DISTRO=debian DEBOOTSTRAP_INCLUDE=1 CTARGET=aarch64-unknown-linux-gnu package_rpi4
+```
+Sample (cached) custom build can be seen here:
+
+## Firmware
+
+A successful build will generate the following files in the `output/` directory:
+
+* `debian-arm64-raspberry-rpi4.img.xz` — XZ compressed raw firmware disk image
+
+## Additional resources
+* [Multistrap](https://wiki.debian.org/Multistrap)
