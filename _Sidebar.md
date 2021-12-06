@@ -9,3 +9,4 @@
 * [[Edgecore-AS5114-48X]]
 * [[Edgecore-ECW5211-L-T]]
 * [[Raspberry Pi 4]]
+* [[Raspberry Pi 4 Debian]]
