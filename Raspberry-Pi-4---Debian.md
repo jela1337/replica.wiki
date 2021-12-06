@@ -27,7 +27,6 @@ Next, invoke the build process using `make`:
 make TARGET_DISTRO=debian CTARGET=aarch64-unknown-linux-gnu package_rpi4
 ```
 
-Sample (cached) build can be seen here:
 
 ## Creating custom firmware image
 
@@ -45,7 +44,6 @@ To generate a custom firmware image invoke the build process using with:
 ```
 make TARGET_DISTRO=debian DEBOOTSTRAP_INCLUDE=1 CTARGET=aarch64-unknown-linux-gnu package_rpi4
 ```
-Sample (cached) custom build can be seen here:
 
 ## Firmware
 
