@@ -48,7 +48,7 @@ make TARGET_DISTRO=debian DEBOOTSTRAP_INCLUDE=1 CTARGET=aarch64-unknown-linux-gn
 ```
 
 Sample (cached) custom build can be seen here:
-[![asciicast](https://asciinema.org/a/w5NhPO9prSbOPkU29zYZwyHmO.svg)](https://asciinema.org/a/w5NhPO9prSbOPkU29zYZwyHmO)
+[![asciicast](https://asciinema.org/a/xaEYjtS6j8mZq2LALjewRxAKm.svg)](https://asciinema.org/a/xaEYjtS6j8mZq2LALjewRxAKm)
 
 ## Firmware
 
