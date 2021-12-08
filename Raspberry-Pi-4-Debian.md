@@ -4,7 +4,7 @@ The following additional `make` configuration flags are supported:
 
 | **Variable**       | **Required** | **Value type** | **Default value** | **Description** |
 | ---                | ---          | ---            | ---               | ---             |
-| `TARGET_DISTRO`| no       | String        | `Gentoo`               | Define the target distribution for the firmware. |
+| `TARGET_DISTRO`| no       | String        | `gentoo`               | Define the target distribution for the firmware. |
 | `DEBOOTSTRAP_URL`| no       | String        | `http://deb.debian.org/debian/`               | Define the `<url>` of  the debian source repository. |
 | `DEBOOTSTRAP_RELEASE`| no       | String        | `Stable`               | Define the repository used from the debian source. |
 | `DEBOOTSTRAP_INCLUDE`| no       | Boolean        | `0`               | Determines whether to use custom packages. Set to `1` to create a custom firmware image. |
