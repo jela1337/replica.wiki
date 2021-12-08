@@ -41,7 +41,7 @@ An example of all configuration features can be found in the `repos/debian/rpi4/
 >  *WARNING: by default multistrap does not include systemd. Be sure to include it in the configuration*
 
 
-To generate a custom firmware image invoke the build process using with:
+To generate a custom firmware image invoke the build process with the following:
 
 ```
 make TARGET_DISTRO=debian DEBOOTSTRAP_INCLUDE=1 CTARGET=aarch64-unknown-linux-gnu package_rpi4
@@ -56,6 +56,10 @@ A successful build will generate the following files in the `output/` directory:
 
 * `debian-arm64-raspberry-rpi4.img.xz` — XZ compressed raw firmware disk image
 
+## Flashing
+
+Please refer to [Raspberry Pi 4](https://github.com/jela1337/replica/wiki/Raspberry-Pi-4#flashing).
+
 ## Additional resources
 * [Multistrap](https://wiki.debian.org/Multistrap)
-* [Multistrap Man page](https://manpages.debian.org/stretch/multistrap/multistrap.1.en.html)
+* [Multistrap man page](https://manpages.debian.org/stretch/multistrap/multistrap.1.en.html)
