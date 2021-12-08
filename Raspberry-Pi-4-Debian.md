@@ -58,3 +58,4 @@ A successful build will generate the following files in the `output/` directory:
 
 ## Additional resources
 * [Multistrap](https://wiki.debian.org/Multistrap)
+* [Multistrap Man page](https://manpages.debian.org/stretch/multistrap/multistrap.1.en.html)
