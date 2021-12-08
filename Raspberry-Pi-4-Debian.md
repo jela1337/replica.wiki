@@ -13,7 +13,7 @@ The following additional `make` configuration flags are supported:
 
 ## Building
 
-To build the default debian firmware for the Raspberry Pi 4 using Replica.one, first clone the main repository as described in `docs/QUICKSTART.md`.
+To build the default debian firmware for the Raspberry Pi 4 using Replica.one, first clone the main repository as described in [`docs/QUICKSTART.md`](https://github.com/sartura/replica/blob/main/docs/QUICKSTART.md).
 
 Prepare your build environment:
 
@@ -28,26 +28,28 @@ make TARGET_DISTRO=debian CTARGET=aarch64-unknown-linux-gnu package_rpi4
 ```
 
 Sample (cached) build can be seen here:
+
 [![asciicast](https://asciinema.org/a/Ud6KSInaAG86iV60whJD73xJV.svg)](https://asciinema.org/a/Ud6KSInaAG86iV60whJD73xJV)
 
 ## Creating custom firmware image
 
-Replica.one can generate a custom debian firmware image according to the users needs based on `multistrap`. 
+Replica.one can generate a custom debian firmware image according to the users needs based on [`multistrap(1)`](https://manpages.debian.org/stretch/multistrap/multistrap.1.en.html). 
 
-The user chooses which packages will be installed by modifying the `repos/debian/rpi4/conf/multistrap.conf` file. 
+The user chooses which packages will be installed by modifying the `repos/debian/rpi4/conf/multistrap.conf` file.
 
-An example of all configuration features can be found in the `repos/debian/rpi4/conf/full.conf` file.
+Modifying the `multistrap` configuration file is done in accordance to the [manual](https://manpages.debian.org/stretch/multistrap/multistrap.1.en.html).
 
->  *WARNING: by default multistrap does not include systemd. Be sure to include it in the configuration*
-
+Examples of various configuration files can be found [here](https://browse.dgit.debian.org/multistrap.git/tree/examples).
 
 To generate a custom firmware image invoke the build process with the following:
+>  *WARNING: by default `multistrap` does not include systemd. Be sure to include it in the configuration.*
 
 ```
 make TARGET_DISTRO=debian DEBOOTSTRAP_INCLUDE=1 CTARGET=aarch64-unknown-linux-gnu package_rpi4
 ```
 
 Sample (cached) custom build can be seen here:
+
 [![asciicast](https://asciinema.org/a/xaEYjtS6j8mZq2LALjewRxAKm.svg)](https://asciinema.org/a/xaEYjtS6j8mZq2LALjewRxAKm)
 
 ## Firmware
@@ -58,7 +60,7 @@ A successful build will generate the following files in the `output/` directory:
 
 ## Flashing
 
-Please refer to [Raspberry Pi 4](https://github.com/jela1337/replica/wiki/Raspberry-Pi-4#flashing).
+Please refer to [Raspberry Pi 4](https://github.com/sartura/replica/wiki/Raspberry-Pi-4#flashing).
 
 ## Additional resources
 * [Multistrap](https://wiki.debian.org/Multistrap)
